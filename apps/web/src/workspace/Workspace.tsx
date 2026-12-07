@@ -256,7 +256,7 @@ export function Workspace({
             {railOpen ? 'Hide pages' : 'Show pages'}
           </button>
           <span className="mono workspace-coords">{pageCount === 0 ? '0 / 0' : `${active + 1} / ${pageCount}`}</span>
-          <span className="mono workspace-coords">{coords ? `x ${coords.x}  y ${coords.y}` : 'x —  y —'}</span>
+          <span className="mono workspace-coords workspace-xy">{coords ? `x ${coords.x}  y ${coords.y}` : 'x —  y —'}</span>
           <button type="button" className="workspace-download" onClick={download} disabled={busy || pageCount === 0 || Boolean(loadError)}>Download</button>
         </div>
       </header>

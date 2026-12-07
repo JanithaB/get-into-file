@@ -122,13 +122,24 @@ export function Shell({ settings, children }: { settings: WebsiteSettings; child
           <button
             type="button"
             className="theme-toggle"
+            aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
             onClick={() => {
               const next = theme === 'dark' ? 'light' : 'dark'
               applyTheme(next)
               setTheme(next)
             }}
           >
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            <span className="theme-long">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+            <svg className="theme-icon" viewBox="0 0 16 16" aria-hidden="true">
+              {theme === 'dark' ? (
+                <>
+                  <circle cx="8" cy="8" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  <path d="M8 1.6v1.7M8 12.7v1.7M1.6 8h1.7M12.7 8h1.7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </>
+              ) : (
+                <path d="M10.4 2.5a4.8 4.8 0 1 0 3.2 8.2 4.2 4.2 0 0 1-3.2-8.2Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+              )}
+            </svg>
           </button>
           <NavLink className="header-pill" to="/">Get started</NavLink>
         </div>
