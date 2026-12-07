@@ -1,0 +1,13 @@
+{
+  "name": "easydoc",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --filter @easydoc/web --filter @easydoc/admin dev",
+    "dev:web": "pnpm --filter @easydoc/web dev",
+    "dev:admin": "pnpm --filter @easydoc/admin dev",
+    "dev:convert": "pnpm --filter @easydoc/convert dev",
+    "worker": "pnpm --filter @easydoc/convert worker",
+    "test": "pnpm --filter @easydoc/pdf test",
+    "build": "pnpm --filter @easydoc/web --filter @easydoc/admin build"
+  }
+}
